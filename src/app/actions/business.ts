@@ -1,7 +1,8 @@
 "use server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { requireBusiness, requireUser } from "@/lib/tenant";
+import { requireBusiness } from "@/lib/tenant";
+import { requireUser } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
