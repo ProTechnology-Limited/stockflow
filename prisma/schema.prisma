@@ -189,18 +189,21 @@ model Subscription {
 }
 
 model SubscriptionPayment {
-  id             String        @id @default(cuid())
-  businessId     String
-  business       Business      @relation(fields: [businessId], references: [id], onDelete: Cascade)
-  subscriptionId String
-  subscription   Subscription  @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
-  amount         Int
-  reference      String        @unique
-  proofUrl       String?
-  note           String?
-  status         PaymentStatus @default(PENDING)
-  reviewedAt     DateTime?
-  createdAt      DateTime      @default(now())
+  id                  String        @id @default(cuid())
+  businessId          String
+  business            Business      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  subscriptionId      String
+  subscription        Subscription  @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  amount              Int
+  reference           String        @unique
+  paymentMethod       String        @default("MANUAL_BANK_TRANSFER")
+  customerConfirmedAt DateTime?
+  providerReference   String?       @unique
+  proofUrl            String?
+  note                String?
+  status              PaymentStatus @default(PENDING)
+  reviewedAt          DateTime?
+  createdAt           DateTime      @default(now())
 
   @@index([status, createdAt])
 }
