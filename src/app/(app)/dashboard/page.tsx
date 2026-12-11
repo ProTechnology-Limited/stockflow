@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { requireBusiness } from "@/lib/tenant";
-import { money } from "@/lib/format";
+import { businessDate, money } from "@/lib/format";
 export default async function Dashboard() {
   const { businessId, user } = await requireBusiness();
   const [products, sales, revenue, lowStock, business] = await Promise.all([
@@ -15,6 +15,6 @@ export default async function Dashboard() {
     <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
       {[["Products",products],["Sales",sales],["Total revenue",money(Number(revenue._sum.total || 0),business?.currency)],["Low stock items",lowStock]].map(([label,value]) => <div className="card" key={String(label)}><p className="muted text-sm">{label}</p><p className="text-2xl font-bold mt-2">{value}</p></div>)}
     </div>
-    <section className="card mt-6"><h2 className="font-bold text-lg mb-3">Recent sales</h2>{recent.length ? <table><thead><tr><th>Reference</th><th>Customer</th><th>Date</th><th>Total</th></tr></thead><tbody>{recent.map(s=><tr key={s.id}><td>{s.reference}</td><td>{s.customer?.name || "Walk-in"}</td><td>{s.createdAt.toLocaleDateString()}</td><td>{money(Number(s.total),business?.currency)}</td></tr>)}</tbody></table> : <p className="muted py-5">No sales recorded yet. Add products and record your first sale.</p>}</section>
+    <section className="card mt-6"><h2 className="font-bold text-lg mb-3">Recent sales</h2>{recent.length ? <table><thead><tr><th>Reference</th><th>Customer</th><th>Date</th><th>Total</th></tr></thead><tbody>{recent.map(s=><tr key={s.id}><td>{s.reference}</td><td>{s.customer?.name || "Walk-in"}</td><td>{businessDate(s.createdAt,business?.timezone)}</td><td>{money(Number(s.total),business?.currency)}</td></tr>)}</tbody></table> : <p className="muted py-5">No sales recorded yet. Add products and record your first sale.</p>}</section>
   </>;
 }

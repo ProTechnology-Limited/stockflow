@@ -2,6 +2,8 @@ import { prisma } from "@/lib/prisma";
 import { reviewPayment } from "@/app/actions/admin";
 import { money } from "@/lib/format";
 
+export const dynamic = "force-dynamic";
+
 export default async function Payments() {
   const payments = await prisma.subscriptionPayment.findMany({
     where: { status: "PENDING" },
